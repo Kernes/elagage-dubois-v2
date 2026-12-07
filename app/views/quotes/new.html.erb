@@ -5,9 +5,7 @@
 <% content_for :og_description, "Demandez votre devis gratuit pour vos travaux d'élagage, d'abattage ou de dessouchage. Réponse rapide sous 24h." %>
 <%= render "components/header" %>
 
-<!-- Section principale avec formulaire -->
 <div class="isolate relative pt-20 bg-gradient-to-b to-white from-green-50/30 lg:pt-32">
-  <!-- En-tête simple et élégant -->
   <div class="px-6 pt-6 pb-8 mx-auto max-w-7xl lg:px-8 lg:pt-12">
     <div class="mx-auto max-w-3xl text-center">
       <div class="inline-flex gap-2 items-center px-4 py-2 mb-6 bg-green-100 rounded-full border border-green-200">
@@ -23,7 +21,6 @@
     </div>
   </div>
   <div class="flex flex-col mx-auto max-w-7xl lg:grid lg:grid-cols-2">
-    <!-- Colonne de gauche : Informations -->
     <div class="relative order-1 px-6 pt-12 pb-20 sm:pt-20 lg:order-1 lg:static lg:px-8 lg:py-24">
       <div class="mx-auto max-w-xl lg:mx-0 lg:max-w-lg">
         <h2 class="text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl">Pourquoi nous faire confiance ?</h2>
@@ -31,7 +28,6 @@
           Remplissez notre formulaire de devis en ligne, en moins de 24 heures, vous recevrez l'estimation pour vos travaux. Nos experts se mobiliseront pour vous offrir un devis détaillé et personnalisé, parfaitement adapté à vos besoins.
         </p>
         
-        <!-- Avantages -->
         <div class="mt-8 space-y-4">
           <div class="flex gap-4 items-start">
             <div class="flex-shrink-0">
@@ -134,7 +130,6 @@
       </div>
     </div>
     
-    <!-- Colonne de droite : Formulaire -->
     <%= form_with model: @quote, url: create_quote_path, local: true, class: "order-2 px-6 pt-12 pb-24 sm:pb-32 lg:order-2 lg:px-8 lg:py-24 bg-gray-50" do |form| %>
       <div class="mx-auto max-w-xl lg:mr-0 lg:max-w-lg">
         <div class="p-6 mb-8 bg-white rounded-lg border border-gray-200 shadow-sm">
@@ -142,7 +137,6 @@
           <p class="text-sm text-gray-600">Remplissez ce formulaire et recevez votre devis gratuit sous 24h</p>
         </div>
         
-        <!-- Messages de notification -->
         <% if flash[:success] %>
           <div class="p-4 mb-6 bg-green-50 rounded-lg border border-green-200">
             <div class="flex">
@@ -184,9 +178,13 @@
           </div>
         <% end %>
 
+        <div aria-hidden="true" style="position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden;">
+          <%= label_tag :website, "Ne pas remplir ce champ" %>
+          <%= text_field_tag :website, nil, tabindex: -1, autocomplete: "off" %>
+        </div>
+
         <div class="p-6 space-y-6 bg-white rounded-lg border border-gray-200 shadow-sm">
           
-          <!-- Nom et Prénom -->
           <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div>
               <%= form.label :prenom, "Prénom <span class='text-red-500'>*</span>".html_safe, class: "block mb-2 text-sm font-semibold text-gray-900" %>
@@ -206,7 +204,6 @@
             </div>
           </div>
 
-          <!-- E-mail -->
           <div>
             <%= form.label :email, "E-mail <span class='text-red-500'>*</span>".html_safe, class: "block mb-2 text-sm font-semibold text-gray-900" %>
             <%= form.email_field :email, required: true,
@@ -216,7 +213,6 @@
             <% end %>
           </div>
 
-          <!-- Téléphone -->
           <div>
             <%= form.label :telephone, "Téléphone <span class='text-red-500'>*</span>".html_safe, class: "block mb-2 text-sm font-semibold text-gray-900" %>
             <%= form.telephone_field :telephone, required: true,
@@ -227,7 +223,6 @@
             <% end %>
           </div>
 
-          <!-- Adresse -->
           <div>
             <%= form.label :adresse, "Adresse du chantier", class: "block mb-2 text-sm font-semibold text-gray-900" %>
             <%= form.text_field :adresse,
@@ -235,7 +230,6 @@
                 placeholder: "Ex. : 12 rue des Lilas, 75000 Paris" %>
           </div>
 
-          <!-- Service souhaité -->
           <div>
             <%= form.label :service_souhaite, "Service souhaité <span class='text-red-500'>*</span>".html_safe, class: "block mb-2 text-sm font-semibold text-gray-900" %>
             <div class="relative">
@@ -264,7 +258,6 @@
             <% end %>
           </div>
 
-          <!-- Détail de la demande -->
           <div>
             <%= form.label :commentaires, "Détail de la demande <span class='text-red-500'>*</span>".html_safe, class: "block mb-2 text-sm font-semibold text-gray-900" %>
             <%= form.text_area :commentaires, rows: 6, required: true,
@@ -275,7 +268,6 @@
             <% end %>
           </div>
 
-          <!-- Accord RGPD -->
           <div>
             <div class="flex items-start">
               <%= form.check_box :rgpd_accepted, required: true,
@@ -292,12 +284,14 @@
         </div>
         
         <div class="mt-8">
+          <% if Turnstile.enabled? %>
+            <div class="flex justify-center mb-4" data-controller="turnstile" data-turnstile-site-key-value="<%= Turnstile.site_key %>"></div>
+          <% end %>
           <%= form.submit "Envoyer ma demande de devis", 
               class: "w-full px-8 py-4 text-lg font-semibold rounded-lg shadow-lg transition-all hover:shadow-xl focus:outline-none focus:ring-2 focus:ring-green-500 focus:ring-offset-2",
               style: "background: linear-gradient(to right, #16a34a, #15803d); color: white; border: none;" %>
         </div>
         
-        <!-- Garanties en bas du formulaire -->
         <div class="grid grid-cols-3 gap-4 mt-8 text-center">
           <div class="p-4 bg-white rounded-lg border border-gray-200">
             <div class="text-2xl font-bold text-green-600">24h</div>
